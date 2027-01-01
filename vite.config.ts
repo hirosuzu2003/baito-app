@@ -18,7 +18,7 @@ export default defineConfig(({ mode }) => {
     root: 'app',
     base: './',
     publicDir: pwa ? 'pwa' : false,
-    build: { outDir: pwa ? '..' : '../dist', emptyOutDir: !pwa },
+    build: { target: ['safari15.4', 'chrome100', 'firefox100'], outDir: pwa ? '..' : '../dist', emptyOutDir: !pwa },
     plugins: [react(), viteSingleFile(), pwa && { name: 'pwa-head', transformIndexHtml: (html: string) => html.replace('</head>', HEAD) }],
   };
 });

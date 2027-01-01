@@ -8,11 +8,19 @@
 <meta name="theme-color" content="#ffd60a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="バイト収益">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@400..800&display=swap">
 </head>
 <body>
-<div id="root"><p id="loading" style="margin:0;min-height:100vh;padding:28px 16px;background:#ffd60a;color:#1a1a17;font:700 20px sans-serif">バイト収益ノートを開いています…</p></div>
-<script>setTimeout(function () { var p = document.getElementById('loading'); if (p) p.textContent = 'うまく開けませんでした。ページを再読み込みしてください。直らないときは、ブラウザを最新版に更新してください。'; }, 10000);</script>
+<div id="root"><p id="loading" style="margin:0;min-height:100vh;padding:28px 16px;background:#ffd60a;color:#1a1a17;font:700 20px sans-serif">読み込み中です…</p></div>
+<script>
+(function () {
+  function show(why) {
+    var p = document.getElementById('loading');
+    if (p) p.textContent = 'うまく開けませんでした。ページを再読み込みしてください。直らないときは、ブラウザを最新版に更新してください。' + (why ? '（' + why + '）' : '');
+  }
+  window.addEventListener('error', function (e) { if (e.message) show(e.message); });
+  setTimeout(show, 10000);
+})();
+</script>
 <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>

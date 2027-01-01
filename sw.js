@@ -1,5 +1,5 @@
 // オフラインでも開けるようにする。シフトなどの記録はここでは扱わない（localStorage にある）。
-const APP = 'baito-app-v1', FONTS = 'baito-fonts-v1';
+const APP = 'baito-app-v2', FONTS = 'baito-fonts-v1';
 const FILES = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => e.waitUntil(caches.open(APP).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));
