@@ -8,7 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "build:pwa": "tsc --noEmit && vite build --mode pwa"
+    "build:pwa": "tsc --noEmit && vite build --mode pwa && vite build --mode pwa --outDir ../docs --emptyOutDir"
   },
   "dependencies": {
     "@dnd-kit/core": "6.3.1",

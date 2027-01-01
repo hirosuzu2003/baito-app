@@ -10,7 +10,7 @@ const HEAD = `<link rel="manifest" href="./manifest.webmanifest">
 
 // 開発用のファイルは app/、GitHub Pages が公開する完成版はリポジトリの一番上に置く。
 // build     … dist/index.html の1ファイル
-// build:pwa … 一番上の階層へ出力。スマホのホーム画面に追加でき、オフラインでも開ける
+// build:pwa … 一番上の階層と docs/ へ出力（Pages の公開元がどちらでも動くように）。スマホのホーム画面に追加でき、オフラインでも開ける
 // 一番上には README などもあるので、emptyOutDir を pwa で true にしてはいけない（全部消える）
 export default defineConfig(({ mode }) => {
   const pwa = mode === 'pwa';

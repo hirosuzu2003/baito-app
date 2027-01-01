@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "バイト収益ノート",
+  "short_name": "バイト収益",
+  "description": "シフトを入れるだけで、バイトの振込見込み額が分かるアプリ",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#ffd60a",
+  "background_color": "#ffd60a",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
