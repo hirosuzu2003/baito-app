@@ -7,19 +7,21 @@ npm install
 npm run dev      # 開発
 npm test         # 計算のテスト
 npm run build    # dist/index.html（1ファイル）を出力
-npm run build:pwa  # docs/（公開するスマホ版）を出力
+npm run build:pwa  # 一番上の index.html など（公開するスマホ版）を出力
 ```
 
-スマホでアプリとして使うには、GitHub Pages で `main` ブランチの `/docs` を公開し、そのページをホーム画面に追加する。アプリを直したら `npm run build:pwa` を実行し、`docs/` もコミットする。`sw.js` がオフライン表示を受け持つ。
+スマホでアプリとして使うには、GitHub Pages で `main` ブランチの `/(root)` を公開し、そのページをホーム画面に追加する。アプリを直したら `npm run build:pwa` を実行し、一番上に出力されたファイルもコミットする。`sw.js` がオフライン表示を受け持つ。
 
 ## 構成
 
-- `src/lib/pay.ts` 給与の計算（土日祝・深夜・残業・交通費・締め日・年間見込み）
-- `src/lib/planner.ts` 目標額からの逆算と条件の比較
-- `src/lib/walls.ts` 年収の壁の基準額。**制度が変わったらここを直す**
-- `src/lib/holidays.ts` 祝日。法律のルールから計算する（臨時の変更は反映されない）
-- `src/lib/storage.ts` 保存、読み込み時の検証、バックアップ
-- `src/components/ui.tsx` 共通コンポーネント、`DESIGN.md` デザインルール
+一番上の `index.html`・`sw.js`・`manifest.webmanifest`・画像は出力された完成版。直接編集せず、`app/` を直す。
+
+- `app/src/lib/pay.ts` 給与の計算（土日祝・深夜・残業・交通費・締め日・年間見込み）
+- `app/src/lib/planner.ts` 目標額からの逆算と条件の比較
+- `app/src/lib/walls.ts` 年収の壁の基準額。**制度が変わったらここを直す**
+- `app/src/lib/holidays.ts` 祝日。法律のルールから計算する（臨時の変更は反映されない）
+- `app/src/lib/storage.ts` 保存、読み込み時の検証、バックアップ
+- `app/src/components/ui.tsx` 共通コンポーネント、`DESIGN.md` デザインルール
 
 ## 計算の決まり
 

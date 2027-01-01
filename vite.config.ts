@@ -8,14 +8,17 @@ const HEAD = `<link rel="manifest" href="./manifest.webmanifest">
 <meta name="description" content="シフトを入れるだけで、バイトの振込見込み額が分かるアプリ">
 </head>`;
 
+// 開発用のファイルは app/、GitHub Pages が公開する完成版はリポジトリの一番上に置く。
 // build     … dist/index.html の1ファイル
-// build:pwa … docs/ の一式（GitHub Pages が公開する）。スマホのホーム画面に追加でき、オフラインでも開ける
+// build:pwa … 一番上の階層へ出力。スマホのホーム画面に追加でき、オフラインでも開ける
+// 一番上には README などもあるので、emptyOutDir を pwa で true にしてはいけない（全部消える）
 export default defineConfig(({ mode }) => {
   const pwa = mode === 'pwa';
   return {
+    root: 'app',
     base: './',
     publicDir: pwa ? 'pwa' : false,
-    build: { outDir: pwa ? 'docs' : 'dist', emptyOutDir: true },
+    build: { outDir: pwa ? '..' : '../dist', emptyOutDir: !pwa },
     plugins: [react(), viteSingleFile(), pwa && { name: 'pwa-head', transformIndexHtml: (html: string) => html.replace('</head>', HEAD) }],
   };
 });
