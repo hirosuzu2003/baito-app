@@ -1,0 +1,46 @@
+/* デザインの決まりごと。色・文字・余白・動きは、必ずここの変数を使う（DESIGN.md 参照） */
+:root {
+  color-scheme: light dark;
+
+  /* 場面の色：黄 = 実際のシフト、薄紫 = 試算。取り違えを防ぐ、いちばん大事な区別 */
+  --real: #ffd60a;
+  --sim: #c9bbff;
+  --on-field: #1a1a17;
+  --on-field-soft: #4b4838;
+
+  --bg: light-dark(#ffffff, #141412);
+  --surface: light-dark(#ffffff, #1d1d1a);
+  --sunken: light-dark(#f4f4f1, #262622);
+  --line: light-dark(#e4e4df, #35352f);
+  --ink: light-dark(#1a1a17, #f3f2ec);
+  --ink-soft: light-dark(#5f5e57, #aeada4);
+  --primary: light-dark(#1a1a17, #ffd60a);
+  --on-primary: light-dark(#ffffff, #1a1a17);
+  --sun: light-dark(#c8102e, #ff8a8f);
+  --sat: light-dark(#1b5bbf, #86b8ff);
+  --good: light-dark(#006c10, #6fd072);
+  --warn-bg: light-dark(#fff1cf, #41330c);
+  --bad: light-dark(#b81f2b, #ff9a9a);
+  --bad-bg: light-dark(#ffe6e4, #47201f);
+
+  /* グラフの系列色。順番と意味を固定する */
+  --c-base: light-dark(#257de0, #338ced);
+  --c-premium: light-dark(#f47230, #e76624);
+  --c-transport: light-dark(#00b894, #00a888);
+  --c-deduct: light-dark(#ec4647, #eb6263);
+
+  --font: 'M PLUS 1', 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic UI', system-ui, sans-serif;
+  --fs-hero: clamp(44px, 12vw, 68px);
+  --fs-title: 22px;
+  --fs-h: 18px;
+  --fs-body: 16px;
+  --fs-small: 14px;
+  --fs-mini: 13px;
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 40px;
+  --r-s: 8px; --r-m: 14px; --r-l: 24px; --r-full: 999px;
+  --tap: 44px;
+  --ease: cubic-bezier(.22, .8, .3, 1);
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
